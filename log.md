@@ -456,3 +456,10 @@ Eerdere context en geschiedenis: [README.md](README.md). Deze entry vervangt die
 - Onderzoek: Vercel Production van `mediadustry-com` heeft geen `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`. Aanwezige namen zijn onder meer `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` en `CONTACT_TOKEN_SECRET`. De live productiecommit `3bffff8` is de herstelde site. `https://www.mediadustry.com/api/contact` geeft HTTP 404. De contactpagina in die code post nog naar Web3Forms en levert daardoor in productie niets af. De servermail die bij die env-namen hoort, staat in de verwijderde `lib/contact-service.ts`: `POST https://api.resend.com/emails` van `CONTACT_FROM_EMAIL` naar `CONTACT_TO_EMAIL`.
 - Besluit: `submitLead` gebruikt diezelfde eigenaarsmail via `lib/contact-mail.ts`. Geen nieuwe env-var, geen Redis, geen marketingsegment en geen `CONTACT_TOKEN_SECRET`. Ontbreekt de sleutel of afzender, of wijst Resend de mail af, dan krijgt de bezoeker de mailto-fallback en wordt niets opgeslagen. Validatie en de bestaande limieten blijven. De zichtbare contactpagina is niet omgezet.
 - Controle: `npm run test:chat` 10/10 en `npm run build` geslaagd. Geen echte e-mail verstuurd. Geen sleutelwaarden gelezen of opgeslagen.
+
+## 2026-12-04 — Onepager B2B-bestellen (proefversie, niet live)
+
+- Gevraagd door de eigenaar: een onepager op mediadustry.com, gericht op leveranciers.
+- Branch `onepager-b2b`: `public/onepager/` toegevoegd; in `next.config.ts` wijst `/` in productie naar de onepager. De oude homepage blijft op `/index-digital-agency`.
+- Gecontroleerd: `npm run build` geslaagd; lokaal HTTP 200 op `/`, `/work`, privacy en disclaimer; Chrome 1440 en 390 px zonder horizontale overflow of scriptfouten.
+- Niet gecontroleerd: iPhone, Safari, schermlezer. Daarna op verzoek van de eigenaar als branch gepusht voor een proeflink; niet op `main`.

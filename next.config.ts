@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
     if (process.env.NODE_ENV !== "production") return [];
     return {
       beforeFiles: [
-        { source: "/", destination: "/native-home.html" },
+        { source: "/", destination: "/onepager/index.html" },
         { source: "/index-digital-agency", destination: "/native-home.html" },
       ],
       afterFiles: [],

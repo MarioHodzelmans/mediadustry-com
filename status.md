@@ -1,5 +1,7 @@
 # MEDIADUSTRY — status
 
+**Onepager B2B-bestellen (2026-12-04):** proefversie op branch `onepager-b2b`, niet live. Wacht op akkoord van de eigenaar; zie log.md.
+
 Bijgewerkt: 2026-10-23.
 
 **Huidige opdracht — chatassistent:** een zwevende chatbubbel rechtsonder op de publieke site, standaard aan, uit alleen met `NEXT_PUBLIC_CHAT_ENABLED=false`. Antwoorden via Vercel AI Gateway, stem in de browser, leads per e-mail naar `CONTACT_TO_EMAIL` via Resend. Geen verzonnen prijzen. Geen merge en geen wijziging aan Vercel-productie-instellingen. Branch `cursor/ai-sales-chat-8729`.

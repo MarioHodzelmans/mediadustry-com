@@ -179,6 +179,9 @@ if (process.env.NEXT_PUBLIC_CHAT_ENABLED !== "false") {
   );
 }
 
+// Visit statistics: loads itself after the page.
+$("body").append('<script src="/analytics.js" defer></script>');
+
 const output = $.html();
 assert(
   !output.includes("__next_f") && !output.includes("$RC("),

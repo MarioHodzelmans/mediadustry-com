@@ -6,6 +6,7 @@ import MenuRuntimeShell from "@/components/headers/MenuRuntimeShell";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { isChatEnabled } from "@/lib/chat/enabled";
 import { Metadata } from "next";
+import Script from "next/script";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -122,6 +123,7 @@ export default function RootLayout({
           </div>
         </TemplateRuntimeProvider>
         {isChatEnabled() ? <ChatWidget /> : null}
+        <Script src="/analytics.js" strategy="lazyOnload" />
       </body>
     </html>
   );
